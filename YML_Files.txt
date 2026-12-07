@@ -1,0 +1,108 @@
+
+1) fitpulse-ci.yml 
+
+name: FitPulse CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v4
+    
+    - name: List project files
+      run: ls -la
+    
+    - name: Check required files
+      run: |
+        test -f README.md || { echo "README.md is missing"; exit 1; }
+        test -f plans.html || { echo "stock.csv is missing"; exit 1; }
+    - name: Build message
+      run: echo "FitPulse build passed"
+	  
+	  
+	  
+
+2) shopease-ci.yml 
+
+name: ShopEase CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        
+      - name: List project files
+        run: ls -la
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f stock.csv || { echo "stock.csv is missing"; exit 1; }
+      - name: Build message
+        run: echo "ShopEase build passed"
+		
+		
+3) triptales-ci.yml 
+
+name: TripTales CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      
+      - name: List project files
+        run: ls -la
+        
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f index.html || { echo "index.html is missing"; exit 1; }
+          
+      - name: Build message
+        run: echo "TripTales build passed"
+		
+		
+4) paylite-ci.yml  
+
+name: PayLite CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: ls -la
+
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f app.py || { echo "app.py is missing"; exit 1; }
+      - name: Build message
+        run: echo "PayLite build passed"
