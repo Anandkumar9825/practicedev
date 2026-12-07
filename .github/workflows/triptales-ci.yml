@@ -20,4 +20,4 @@ jobs:
           test -f index.html || { echo "index.html is missing"; exit 1; }
           
       - name: Build message
-        run: echo "TripTales build passed
+        run: echo "TripTales build passed"
